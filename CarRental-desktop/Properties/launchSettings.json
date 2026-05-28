@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "CarRental-desktop": {
+      "commandName": "Project"
+    },
+    "CarRental_desktop stat": {
+      "commandName": "Project",
+      "commandLineArgs": "--stat"
+    }
+  }
+}

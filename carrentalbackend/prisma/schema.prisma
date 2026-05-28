@@ -1,0 +1,32 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Car {
+  @@map("cars")
+  id                   Int       @id @default(autoincrement()) @db.UnsignedInt
+  license_plate_number String?   @db.VarChar(20)
+  brand                String?   @db.VarChar(255)
+  model                String?   @db.VarChar(255)
+  daily_cost           Int?
+  created_at           DateTime? @db.Timestamp(0) @default(now())
+  updated_at           DateTime? @db.Timestamp(0) @updatedAt
+
+  rentals              Rental[]  
+}
+
+model Rental {
+  @@map("rentals")
+  id                   Int       @id @default(autoincrement()) @db.UnsignedInt
+  car_id               Int       @db.UnsignedInt
+  start_date           DateTime  @db.Date
+  end_date             DateTime  @db.Date
+
+  car                  Car       @relation(fields: [car_id], references: [id])
+}

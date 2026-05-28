@@ -1,0 +1,13 @@
+@import 'tailwindcss';
+
+@layer base {
+  html {
+    @apply scroll-smooth antialiased;
+  }
+  a {
+    @apply text-blue-600 underline-offset-4 transition-colors hover:underline;
+  }
+  button {
+    @apply rounded-lg bg-blue-600 px-4 py-2 text-white transition-transform hover:scale-102 active:scale-98;
+  }
+}
